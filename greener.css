@@ -46,7 +46,25 @@ nav a:hover,footer a:hover,.studio:hover{text-decoration:underline;text-underlin
 .viewer:before{background:#b7f3cd;box-shadow:none;inset:auto 0;width:100%;aspect-ratio:1}
 .viewer .phone{width:min(20vw,270px);margin:auto;box-sizing:border-box}.arrow{display:grid;place-items:center;width:52px;height:52px;background:#fff}
 #expand{cursor:zoom-in;border:0;padding:0;background:none}
-.grow{background:#d5f6af}
+.grow{
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 35% 52% at 76% 50%,#fffceace 15%,#fffceaa8 55%,#fffcea00),
+    #d5f6af url(assets/crew-meadow.webp) left bottom / max(100%,1050px) 100% no-repeat;
+}
+.grow p{text-wrap:pretty}
+.grow .wrap{padding-block:clamp(92px,10vw,165px) clamp(46px,5.7vw,90px)}
+.herd::after{
+  content:"";position:absolute;z-index:-1;
+  --shade:#20482270 0%,#23512148 48%,transparent 100%;
+  background:
+    radial-gradient(ellipse 15% 3% at 25% 85%,var(--shade)),
+    radial-gradient(ellipse 16% 3% at 72% 89%,var(--shade)),
+    radial-gradient(ellipse 13% 3% at 12% 95%,var(--shade)),
+    radial-gradient(ellipse 11% 2.6% at 44% 98%,var(--shade)),
+    radial-gradient(ellipse 12% 3% at 89% 95%,var(--shade));
+  inset:0 0 -4%;
+}
 .herd{width:100%;position:relative;isolation:isolate;aspect-ratio:1.36}
 .herd img{position:absolute;height:auto;filter:drop-shadow(0 8px 3px #09422a2b)}
 .herd .sunnix{width:55%;left:26%;top:-6%}
@@ -70,7 +88,14 @@ header{padding-block:18px;font-size:14px}.studio{font-size:0;gap:0}.studio img{w
 .launch{justify-content:center;font-size:17px;margin:18px 0 14px;gap:10px}.launch>span+span{padding-left:10px;font-size:15px}.cta{font-size:19px;padding:9px 22px}
 .stage{width:min(94%,430px);margin:auto}.valley{height:19%;min-height:155px}.cloud{transform:scale(1.8)}.cloud-b{top:49%}.cloud-c{top:65%;left:5%}
 .tour,.grow .wrap,.team .wrap{padding-block:64px}.tour-intro,.grow,.team{text-align:center}.choices{justify-content:center;margin:18px 0 26px;gap:11px 7px}.choices button{font-size:14px;min-height:40px;padding:7px 11px}.caption{min-height:0}.viewer{width:min(100%,400px);margin:auto}.viewer .phone{width:min(54vw,235px)}.arrow{width:41px;height:41px;font-size:20px}
-.herd{order:2;margin:24px auto 0;max-width:450px}.prize{max-width:350px;margin:auto}.grow p,.team p{max-width:475px;margin:auto}.closing{padding-block:55px}
+.grow{background:linear-gradient(#fff5d8,#bbecf8 36%)}
+.herd::before{
+  content:"";position:absolute;z-index:-2;bottom:-64px;left:50%;transform:translateX(-50%);
+  width:100vw;height:calc(100% + 154px);
+  mask-image:linear-gradient(transparent 1%,black 29%);
+  background:url(assets/crew-meadow.webp) 10% bottom / cover no-repeat;
+}
+.herd{order:2;margin:72px auto 0;max-width:450px}.prize{max-width:350px;margin:auto}.grow p,.team p{max-width:475px;margin:auto}.closing{padding-block:55px}
 footer{justify-content:center;gap:10px 24px;font-size:15px}footer a:first-child{width:100%;margin:0;text-align:center}
 }
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
